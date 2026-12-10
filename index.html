@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071d35" />
+    <title>Моделювання психічної стійкості курсантів ВМС</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="На початок">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <path d="M22 4v36M4 22h36M9 9l26 26M35 9 9 35" />
+            <circle cx="22" cy="22" r="11" />
+          </svg>
+        </span>
+        <span>
+          <strong>ВМС ЗС УКРАЇНИ</strong>
+          <small>Військова освітня аналітика</small>
+        </span>
+      </a>
+      <div class="status">
+        <span class="status-dot"></span>
+        Навчальна модель
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">ІНТЕРАКТИВНИЙ АНАЛІЗ · ДИСЕРТАЦІЙНЕ ДОСЛІДЖЕННЯ</p>
+          <h1>Моделювання стрес-факторів<br /><span>і психічна стійкість</span></h1>
+        </div>
+        <aside class="sample-card">
+          <span>Умовна вибірка</span>
+          <strong>N = 120</strong>
+          <small>6 навчальних підгруп</small>
+        </aside>
+      </section>
+
+      <section class="question-panel">
+        <span class="question-number">01</span>
+        <div>
+          <p>Дослідницьке питання</p>
+          <h2>Частка занять, спрямованих на формування психологічної стійкості військовослужбовців ВМС, у загальному обсязі фізичної підготовки протягом навчального року</h2>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="control-card">
+          <header class="card-header">
+            <div>
+              <span class="step">ПАРАМЕТР МОДЕЛІ</span>
+              <h3>Частка занять зі стрес-моделюванням</h3>
+            </div>
+            <button class="reset-button" id="resetButton" type="button" aria-label="Повернути значення за замовчуванням">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" /></svg>
+              Скинути
+            </button>
+          </header>
+
+          <div class="slider-block">
+            <div class="slider-value">
+              <strong id="stressValue">40</strong><span>%</span>
+            </div>
+            <input id="stressSlider" type="range" min="0" max="80" value="40" step="1" aria-label="Частка занять зі стрес-моделюванням, відсотки" />
+            <div class="scale">
+              <span>0%</span>
+              <span class="optimal-mark">Оптимум 35–45%</span>
+              <span>80%</span>
+            </div>
+          </div>
+
+          <div class="zone" id="zoneBox">
+            <span class="zone-icon" id="zoneIcon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+            </span>
+            <div>
+              <span>ПОТОЧНА ЗОНА</span>
+              <strong id="zoneName">Оптимальна адаптація</strong>
+            </div>
+          </div>
+
+          <div class="effect-grid">
+            <div class="effect-item">
+              <span>Індекс стійкості</span>
+              <strong id="resilienceValue">72.0</strong>
+              <small>із 100</small>
+            </div>
+            <div class="effect-item accent">
+              <span>Приріст до бази</span>
+              <strong id="gainValue">+12.0%</strong>
+              <small id="gainNote">відносно рівня 0%</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <header class="card-header">
+            <div>
+              <span class="step">ПРОГНОЗНА КРИВА</span>
+              <h3>Нелінійний педагогічний ефект</h3>
+            </div>
+            <div class="legend"><i></i>Індекс стійкості</div>
+          </header>
+          <div class="chart-wrap">
+            <canvas id="effectChart" aria-label="Графік залежності індексу стійкості від частки стрес-моделювання"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <section class="data-section">
+        <header class="section-heading">
+          <div>
+            <span class="step">ВХІДНІ ДАНІ</span>
+            <h3>Типові навчальні підгрупи курсантів ВМС</h3>
+          </div>
+          <span class="synthetic-badge">СИНТЕТИЧНІ ДАНІ</span>
+        </header>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Підгрупа</th>
+                <th>Курс</th>
+                <th>N</th>
+                <th>Вихідна фізична підготовка</th>
+                <th>Вихідна стійкість</th>
+                <th>Поточний прогноз</th>
+              </tr>
+            </thead>
+            <tbody id="subgroupRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="method-section">
+        <article>
+          <span class="method-number">1</span>
+          <h3>Модель розрахунку</h3>
+          <p>Нелінійна модель за принципом Єркса–Додсона: помірний тренувальний стрес підвищує адаптацію, тоді як перевищення зони оптимуму спричиняє зростання перевтоми.</p>
+        </article>
+        <article>
+          <span class="method-number">2</span>
+          <h3>Межі аналізу</h3>
+          <p>Висновки поширюються лише на навчальний процес ВВНЗ. Не враховано реальний морський досвід, клінічні діагнози та позанавчальні чинники.</p>
+        </article>
+      </section>
+
+      <aside class="warning">
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.7 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z" /></svg>
+        </span>
+        <p><strong>Обмеження висновків.</strong> Синтетичні дані не доводять ефективність методики без формувального експерименту та не замінюють комплексну психодіагностику.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Освітньо-аналітична модель · 2026</span>
+      <span>Розрахунок у демонстраційних цілях</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "title": "Синтетичні дані для навчальної моделі психічної стійкості курсантів ВМС",
+    "synthetic": true,
+    "sampleSize": 120,
+    "subgroupCount": 6,
+    "units": {
+      "physicalPreparedness": "балів зі 100",
+      "baselineResilience": "балів зі 100",
+      "stressModelingShare": "відсотків від загального обсягу фізичної підготовки"
+    }
+  },
+  "researchQuestion": "Частка занять, спрямованих на формування психологічної стійкості військовослужбовців ВМС, у загальному обсязі фізичної підготовки протягом навчального року",
+  "model": {
+    "name": "Нелінійна навчальна модель за принципом Єркса–Додсона",
+    "baselineAtZeroPercent": 60,
+    "optimalRangePercent": {
+      "min": 35,
+      "max": 45
+    },
+    "fatigueRiskAbovePercent": 50,
+    "note": "Синтетична демонстраційна модель; значення не є емпіричними результатами дослідження."
+  },
+  "subgroups": [
+    {
+      "id": "A",
+      "label": "Базова",
+      "course": 1,
+      "participants": 20,
+      "physicalPreparedness": 58,
+      "baselineResilience": 54
+    },
+    {
+      "id": "B",
+      "label": "Середня",
+      "course": 1,
+      "participants": 20,
+      "physicalPreparedness": 66,
+      "baselineResilience": 61
+    },
+    {
+      "id": "C",
+      "label": "Висока",
+      "course": 2,
+      "participants": 20,
+      "physicalPreparedness": 74,
+      "baselineResilience": 68
+    },
+    {
+      "id": "D",
+      "label": "Базова",
+      "course": 3,
+      "participants": 20,
+      "physicalPreparedness": 62,
+      "baselineResilience": 57
+    },
+    {
+      "id": "E",
+      "label": "Середня",
+      "course": 3,
+      "participants": 20,
+      "physicalPreparedness": 71,
+      "baselineResilience": 64
+    },
+    {
+      "id": "F",
+      "label": "Висока",
+      "course": 4,
+      "participants": 20,
+      "physicalPreparedness": 79,
+      "baselineResilience": 72
+    }
+  ],
+  "interpretationLimits": [
+    "Дані синтетичні та ґрунтуються на навчальній математичній моделі.",
+    "Модель не доводить фактичну ефективність методики без формувального педагогічного експерименту.",
+    "Модель не замінює комплексну психодіагностику."
+  ]
+}
